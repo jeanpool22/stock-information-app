@@ -1,0 +1,157 @@
+# =============================================================================
+# Go
+# =============================================================================
+
+# Binarios compilados
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Test binaries
+*.test
+
+# Output del profiler de Go
+*.out
+
+# Dependencias del módulo de Go
+go.sum
+
+# Cache de build de Go
+go.work
+
+# =============================================================================
+# Variables de Entorno y Configuración Sensible
+# =============================================================================
+
+# Archivo de variables de entorno (contiene credenciales)
+.env
+.env.local
+.env.*.local
+
+# Archivos de configuración con datos sensibles
+config.json
+secrets.json
+*.pem
+*.key
+*.crt
+
+# =============================================================================
+# IDEs y Editores
+# =============================================================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# GoLand / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+# Sistema Operativo
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# =============================================================================
+# Logs y Temporales
+# =============================================================================
+
+# Archivos de log
+*.log
+logs/
+*.log.*
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# =============================================================================
+# Testing y Coverage
+# =============================================================================
+
+# Archivos de coverage
+coverage.txt
+coverage.html
+*.cover
+*.coverprofile
+
+# =============================================================================
+# Documentación Generada
+# =============================================================================
+
+# Documentación generada automáticamente
+docs/api/
+docs/generated/
+
+# =============================================================================
+# Base de Datos Local
+# =============================================================================
+
+# Archivos de base de datos local (si usas SQLite para testing)
+*.db
+*.sqlite
+*.sqlite3
+
+# =============================================================================
+# Docker
+# =============================================================================
+
+# Ignorar volúmenes de Docker locales
+.docker/
+
+# =============================================================================
+# Air (Hot Reload) - Si se usa más adelante
+# =============================================================================
+
+tmp/
+.air.toml
+
+# =============================================================================
+# Otros
+# =============================================================================
+
+# Vendor (si usas vendoring en lugar de módulos)
+vendor/
+
+# Archivos de debug
+debug
+__debug_bin

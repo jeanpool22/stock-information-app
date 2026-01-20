@@ -1,0 +1,478 @@
+/*
+ * Tailwind CSS v4 - Importación
+ *
+ * En Tailwind v4, usamos @import en lugar de @tailwind directives
+ * Esto importa automáticamente base, components y utilities
+ */
+@import "tailwindcss";
+
+/* ============================================
+   CONFIGURACIÓN DE TEMA TAILWIND V4
+   ============================================ */
+
+@theme {
+  /* Colores personalizados para la aplicación */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+  --color-success-800: #166534;
+  --color-success-900: #14532d;
+  --color-success-950: #052e16;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
+  --color-danger-950: #450a0a;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+  --color-warning-950: #451a03;
+
+  --color-info-50: #ecfeff;
+  --color-info-100: #cffafe;
+  --color-info-200: #a5f3fc;
+  --color-info-300: #67e8f9;
+  --color-info-400: #22d3ee;
+  --color-info-500: #06b6d4;
+  --color-info-600: #0891b2;
+  --color-info-700: #0e7490;
+  --color-info-800: #155e75;
+  --color-info-900: #164e63;
+  --color-info-950: #083344;
+
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+
+  /* Sombras personalizadas */
+  --shadow-sm-light: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-card-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-inner-sm: inset 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+  /* Animaciones personalizadas */
+  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-slide-down: slideDown 0.3s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  /* Duraciones de transición personalizadas */
+  --duration-400: 400ms;
+  --duration-600: 600ms;
+
+  /* Espaciado personalizado */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-26: 6.5rem;
+  --spacing-30: 7.5rem;
+  --spacing-128: 32rem;
+  --spacing-144: 36rem;
+
+  /* Radios de borde personalizados */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  /* Anchos máximos personalizados */
+  --max-width-8xl: 88rem;
+  --max-width-9xl: 96rem;
+
+  /* Alturas máximas personalizadas */
+  --max-height-128: 32rem;
+  --max-height-144: 36rem;
+}
+
+/* ============================================
+   ESTILOS GLOBALES DE LA APLICACIÓN
+   ============================================ */
+
+/* Configuración base del body */
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Dark mode - body oscuro */
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+/* Transiciones suaves globales */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* ============================================
+   BADGES - ESTILOS PERSONALIZADOS
+   ============================================ */
+
+/**
+ * Badge para acciones de target alcista
+ * Usado cuando el target_to > target_from
+ */
+.badge-target-raised {
+  @apply bg-success-100 text-success-800 border border-success-200;
+}
+
+.dark .badge-target-raised {
+  @apply bg-success-900 text-success-100 border-success-700;
+}
+
+/**
+ * Badge para acciones de target bajista
+ * Usado cuando el target_to < target_from
+ */
+.badge-target-lowered {
+  @apply bg-danger-100 text-danger-800 border border-danger-200;
+}
+
+.dark .badge-target-lowered {
+  @apply bg-danger-900 text-danger-100 border-danger-700;
+}
+
+/**
+ * Badge para upgrade de rating
+ * Usado cuando rating_current es mejor que rating_prior
+ */
+.badge-rating-upgrade {
+  @apply bg-success-100 text-success-700 border border-success-300;
+}
+
+.dark .badge-rating-upgrade {
+  @apply bg-success-900 text-success-200 border-success-700;
+}
+
+/**
+ * Badge para downgrade de rating
+ * Usado cuando rating_current es peor que rating_prior
+ */
+.badge-rating-downgrade {
+  @apply bg-danger-100 text-danger-700 border border-danger-300;
+}
+
+.dark .badge-rating-downgrade {
+  @apply bg-danger-900 text-danger-200 border-danger-700;
+}
+
+/**
+ * Badge para rating neutral (sin cambios)
+ */
+.badge-rating-neutral {
+  @apply bg-neutral-100 text-neutral-700 border border-neutral-300;
+}
+
+.dark .badge-rating-neutral {
+  @apply bg-neutral-800 text-neutral-200 border-neutral-600;
+}
+
+/**
+ * Badge para acción "Buy"
+ */
+.badge-action-buy {
+  @apply bg-success-50 text-success-700 border border-success-200 font-semibold;
+}
+
+.dark .badge-action-buy {
+  @apply bg-success-900 text-success-100 border-success-700;
+}
+
+/**
+ * Badge para acción "Sell"
+ */
+.badge-action-sell {
+  @apply bg-danger-50 text-danger-700 border border-danger-200 font-semibold;
+}
+
+.dark .badge-action-sell {
+  @apply bg-danger-900 text-danger-100 border-danger-700;
+}
+
+/**
+ * Badge para acción "Hold"
+ */
+.badge-action-hold {
+  @apply bg-warning-50 text-warning-700 border border-warning-200 font-semibold;
+}
+
+.dark .badge-action-hold {
+  @apply bg-warning-900 text-warning-100 border-warning-700;
+}
+
+/**
+ * Badge genérico informativo
+ */
+.badge-info {
+  @apply bg-info-100 text-info-700 border border-info-300;
+}
+
+.dark .badge-info {
+  @apply bg-info-900 text-info-200 border-info-700;
+}
+
+/* ============================================
+   CARDS - ESTILOS PERSONALIZADOS
+   ============================================ */
+
+/**
+ * Card con efecto hover mejorado
+ */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1;
+}
+
+/**
+ * Card clickeable (cursor pointer + hover)
+ */
+.card-clickable {
+  @apply cursor-pointer transition-all duration-300;
+  @apply hover:shadow-card-hover hover:-translate-y-1 hover:border-primary-300;
+}
+
+.dark .card-clickable {
+  @apply hover:border-primary-700;
+}
+
+/* ============================================
+   BOTONES - ESTILOS ADICIONALES
+   ============================================ */
+
+/**
+ * Botón con efecto de focus mejorado
+ */
+.btn-focus-ring {
+  @apply focus:outline-none focus:ring-4 focus:ring-primary-300/50;
+}
+
+.dark .btn-focus-ring {
+  @apply focus:ring-primary-700/50;
+}
+
+/* ============================================
+   TABLAS - ESTILOS PERSONALIZADOS
+   ============================================ */
+
+/**
+ * Fila de tabla con hover mejorado
+ */
+.table-row-hover {
+  @apply transition-all duration-200 hover:bg-primary-50 cursor-pointer;
+}
+
+.dark .table-row-hover {
+  @apply hover:bg-primary-900/20;
+}
+
+/* ============================================
+   INPUTS - ESTILOS PERSONALIZADOS
+   ============================================ */
+
+/**
+ * Input con focus mejorado
+ */
+.input-focus {
+  @apply focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+}
+
+.dark .input-focus {
+  @apply bg-gray-800 border-gray-700 text-gray-100;
+  @apply focus:ring-primary-600 focus:border-primary-600;
+}
+
+/* ============================================
+   ANIMACIONES Y TRANSICIONES
+   ============================================ */
+
+/**
+ * Fade in para elementos que se cargan
+ */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/**
+ * Slide up para modales y notificaciones
+ */
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+/**
+ * Slide down para dropdowns
+ */
+.slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* ============================================
+   UTILIDADES PERSONALIZADAS
+   ============================================ */
+
+/**
+ * Scrollbar personalizado
+ */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-lg;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 rounded-lg;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-600;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/**
+ * Texto con gradiente (para títulos especiales)
+ */
+.text-gradient {
+  @apply bg-gradient-to-r from-primary-600 to-info-600 bg-clip-text text-transparent;
+}
+
+.dark .text-gradient {
+  @apply from-primary-400 to-info-400;
+}
+
+/**
+ * Separador con gradiente
+ */
+.divider-gradient {
+  @apply h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent;
+}
+
+.dark .divider-gradient {
+  @apply via-gray-700;
+}
+
+/* ============================================
+   KEYFRAMES PARA ANIMACIONES
+   ============================================ */
+
+/**
+ * Keyframe para fade in
+ */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/**
+ * Keyframe para slide up (desde abajo)
+ */
+@keyframes slideUp {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/**
+ * Keyframe para slide down (desde arriba)
+ */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   TRANSICIONES DE PÁGINA (VUE ROUTER)
+   ============================================ */
+
+/**
+ * Transición 'fade' para cambios de página
+ * Usada en RouterView en App.vue
+ *
+ * Funcionamiento:
+ * - fade-enter-active: duración al entrar
+ * - fade-leave-active: duración al salir
+ * - fade-enter-from: estado inicial al entrar (invisible)
+ * - fade-leave-to: estado final al salir (invisible)
+ */
+
+/* Estados activos (durante la transición) */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Estado inicial al entrar */
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Estado final al salir */
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}

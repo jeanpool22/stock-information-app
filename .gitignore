@@ -1,0 +1,81 @@
+# ============================================
+# .gitignore - Stock Information App
+# ============================================
+
+# ============================================
+# Variables de Entorno (CRÍTICO)
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+
+# IMPORTANTE: .env.example SÍ debe commitearse
+!.env.example
+
+# ============================================
+# Docker
+# ============================================
+# No ignorar docker-compose.yml y Dockerfiles
+# Estos archivos deben estar en el repositorio
+
+# ============================================
+# IDEs y Editores
+# ============================================
+.vscode/
+.idea/
+*.iml
+.fleet/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# ============================================
+# Archivos temporales
+# ============================================
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+tmpclaude-*
+
+# ============================================
+# Logs de Docker Compose
+# ============================================
+docker-compose.override.yml
+
+# ============================================
+# Node.js (Frontend)
+# ============================================
+# Los archivos node_modules del frontend están en frontend/.gitignore
+# pero es buena práctica tenerlos aquí también
+**/node_modules/
+
+# ============================================
+# Go (Backend)
+# ============================================
+# Los binarios del backend están en backend/.gitignore
+# pero es buena práctica tenerlos aquí también
+**/*.exe
+**/*.exe~
+**/bin/
+**/tmp/
+
+# ============================================
+# Build outputs
+# ============================================
+**/dist/
+**/build/
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

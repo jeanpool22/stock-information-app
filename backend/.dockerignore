@@ -1,0 +1,98 @@
+# ============================================
+# .dockerignore para Backend Go
+# ============================================
+# Este archivo excluye archivos y directorios del contexto de build de Docker,
+# reduciendo el tamaño del contexto y acelerando el proceso de build.
+
+# ============================================
+# Git
+# ============================================
+.git
+.gitignore
+.gitattributes
+
+# ============================================
+# Binarios compilados
+# ============================================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+*.test
+*.out
+server
+main
+
+# ============================================
+# Archivos temporales
+# ============================================
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# IDEs y editores
+# ============================================
+.vscode/
+.idea/
+*.iml
+.fleet/
+.code-workspace
+
+# ============================================
+# Documentación
+# ============================================
+*.md
+!README.md
+docs/
+LICENSE
+
+# ============================================
+# Testing y Coverage
+# ============================================
+coverage.out
+coverage.html
+*.test
+*_test.go
+
+# ============================================
+# Variables de entorno (IMPORTANTE)
+# ============================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ============================================
+# Docker
+# ============================================
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+
+# ============================================
+# CI/CD
+# ============================================
+.github/
+.gitlab-ci.yml
+.travis.yml
+Jenkinsfile
+
+# ============================================
+# Archivos de desarrollo
+# ============================================
+scripts/
+.air.toml
+tmp/
+
+# ============================================
+# Vendor (si usas vendoring)
+# ============================================
+vendor/
